@@ -1,6 +1,6 @@
 # 📈 Tesla Stock Price Prediction with LSTM
 
-> **A stacked LSTM neural network that forecasts Tesla's daily closing price from 10-day rolling windows of price, volume, and engineered time features.**
+> **The hybrid RNN-LSTM (stacked LSTM) model behind a published Springer chapter, forecasting Tesla's daily closing price from 10-day rolling windows of price, volume, and engineered time features.**
 
 [![Python](https://img.shields.io/badge/Python-3.10%2B-blue)](https://www.python.org/)
 [![TensorFlow](https://img.shields.io/badge/TensorFlow-Keras-FF6F00)](https://www.tensorflow.org/)
@@ -47,7 +47,7 @@ This project builds a **Recurrent Neural Network (RNN) with stacked LSTM layers*
 
 The full pipeline runs in a single Kaggle notebook, from raw CSV ingestion through feature engineering, scaling, sequence construction, model training, evaluation, and prediction visualisation.
 
-This is a hands-on exploration of **time-series deep learning**, structured as a teaching project with clear step-by-step commentary. It is **not** a production trading system, and the [Financial Disclaimer](#financial-disclaimer) and [Important Methodological Notes](#important-methodological-notes) sections below are required reading for anyone thinking about extending this work.
+This repository holds the code and experiments behind the chapter **"Deep Learning Approach for Stock Closing Price Prediction: A Hybrid Approach Using RNN–LSTM Architecture"**, published in *Innovative Engineering and Scientific Approaches for Sustainable Economy and Ecotechnology: Proceedings of ICATEST 2025* (Springer Nature, 2026), DOI: [10.1007/978-3-032-15061-5_14](https://doi.org/10.1007/978-3-032-15061-5_14). The notebook keeps clear step-by-step commentary. It is **not** a production trading system, and the [Financial Disclaimer](#financial-disclaimer) and [Important Methodological Notes](#important-methodological-notes) sections below are required reading for anyone thinking about extending this work.
 
 ---
 
@@ -295,7 +295,7 @@ Typical metrics on the test set (scaled [0, 1] targets):
 | **MAE** | ~0.0105 |
 | **R² Score** | ~0.993 |
 
-These numbers look very strong — R² of 0.993 means the model explains approximately 99% of the variance in the scaled Close price on the test set. **But they should be read alongside the methodological notes in the next section, because the headline numbers are inflated by a design choice that is common in teaching notebooks but problematic for honest time-series evaluation.**
+These numbers look very strong — R² of 0.993 means the model explains approximately 99% of the variance in the scaled Close price on the test set. **But they should be read alongside the methodological notes in the next section, because the headline numbers are inflated by a design choice (a random rather than temporal train/test split) that is common in stock-prediction studies but optimistic for time-series evaluation.**
 
 ---
 
@@ -423,7 +423,7 @@ On Kaggle, everything is pre-installed. No setup required.
 
 ## Roadmap
 
-Improvements that would move this from a teaching notebook to a more rigorous time-series baseline:
+Improvements that would move this from the published baseline to a more rigorous time-series evaluation:
 
 - **Fix the time-series split** — use temporal ordering (train on early data, test on later data) instead of random shuffling, eliminating the leakage that inflates current R²
 - **Fit scaler on train only** — proper methodology for truly out-of-sample evaluation
@@ -444,7 +444,7 @@ Improvements that would move this from a teaching notebook to a more rigorous ti
 
 **Collins Lemeke**
 
-This project explores the fundamentals of time-series deep learning using LSTM architectures, structured as a teaching and learning exercise. It connects to broader interests in applied machine learning and the careful application of ML methods to real-world problems where methodology matters as much as architecture.
+This project explores the fundamentals of time-series deep learning using LSTM architectures, first built in September 2024 and later published as a Springer chapter. It connects to broader interests in applied machine learning and the careful application of ML methods to real-world problems where methodology matters as much as architecture.
 
 For questions, feedback, or corrections on the methodological notes, open a GitHub issue.
 
@@ -456,4 +456,4 @@ MIT License. Free to use, modify, and distribute. See [LICENSE](LICENSE) for ful
 
 ---
 
-> *Built with TensorFlow, Keras, and stacked LSTM layers. Designed as a teaching notebook for time-series deep learning. Read the Methodological Notes section before using these metrics for anything serious.*
+> *Built with TensorFlow, Keras, and stacked LSTM layers. Research code for a published Springer chapter. Read the Methodological Notes section before using these metrics for anything serious.*
